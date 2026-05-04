@@ -1,0 +1,12 @@
+package com.gcu.controller;
+
+import org.springframework.web.bind.annotation.GetMapping;
+
+public class TaskListController 
+{
+	@GetMapping("/")
+	public String showTaskList() 
+	{
+		return "taskList";
+	}
+}

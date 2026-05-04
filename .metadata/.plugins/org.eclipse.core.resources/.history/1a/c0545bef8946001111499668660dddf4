@@ -1,0 +1,55 @@
+package com.gcu.model;
+
+import jakarta.validation.constraints.NotNull;
+
+public class TaskModel 
+{
+	@NotNull(message="This is a required field")
+	private String name;
+	
+	private String dateTime;
+	
+	private String address;
+	
+	private String notes;
+	
+	public String getName() 
+	{
+		return name;
+	}
+	
+	public void setName(String name) 
+	{
+		this.name = name;
+	}
+	
+	public String getDateTime() 
+	{
+		return dateTime;
+	}
+	
+	public void setDateTime(String dateTime) 
+	{
+		this.dateTime = dateTime;
+	}
+	
+	public String getAddress() 
+	{
+		return address;
+	}
+	
+	public void setAddress(String address) 
+	{
+		this.address = address;
+	}
+	
+	public String getNotes() 
+	{
+		return notes;
+	}
+	
+	public void setNotes(String notes) 
+	{
+		this.notes = notes;
+	}
+}

@@ -1,0 +1,16 @@
+package com.gcu.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
+@RequestMapping("/tasklist")
+public class TaskListController 
+{
+	@GetMapping("/")
+	public String showTaskList() 
+	{
+		return "taskList";
+	}
+}

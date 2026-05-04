@@ -1,0 +1,22 @@
+package com.gcu.controller;
+
+import java.util.ArrayList;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
+@RequestMapping("/recurringtasks")
+public class RecurringTasksController 
+{
+	public String showRecurringTasks(Model model) 
+	{
+	    model.addAttribute("dailyTasks", new ArrayList<>());
+	    model.addAttribute("weeklyTasks", new ArrayList<>());
+	    model.addAttribute("monthlyTasks", new ArrayList<>());
+	
+	    return "recurringTasks";
+	}
+
+}

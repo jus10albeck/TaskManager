@@ -1,0 +1,94 @@
+package com.gcu.controller;
+
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import com.gcu.model.TaskModel;
+
+@Controller
+@RequestMapping("/recurringtasks")
+public class RecurringTasksController 
+{
+	private static List<TaskModel> dailyTasks = new ArrayList<>();
+	private static List<TaskModel> weeklyTasks = new ArrayList<>();
+	private static List<TaskModel> monthlyTasks = new ArrayList<>();
+	
+	@GetMapping("/")
+	public String showRecurringTasks(Model model) 
+	{
+	    model.addAttribute("dailyTasks", dailyTasks);
+	    model.addAttribute("weeklyTasks", weeklyTasks);
+	    model.addAttribute("monthlyTasks", monthlyTasks);
+	
+	    return "recurringTasks";
+	}
+
+    @PostMapping("/addDaily")
+    public String addDailyTask(@RequestParam String name,
+                              @RequestParam String time,
+                              @RequestParam String address,
+                              @RequestParam String notes) {
+
+        TaskModel task = new TaskModel();
+        task.setName(name);
+        task.setAddress(address);
+        task.setNotes(notes);
+
+        String formattedTime = java.time.LocalTime.parse(time)
+        		.format(java.time.format.DateTimeFormatter.ofPattern("h:mm a"));
+		
+		task.setAddress(formattedTime);
+		task.setNotes(notes); 
+
+
+        dailyTasks.add(task);
+
+        return "redirect:/recurringtasks/";
+    }
+
+    @PostMapping("/addWeekly")
+    public String addWeeklyTask(@RequestParam String name,
+                               @RequestParam(required = false) List<String> days,
+                               @RequestParam String time,
+                               @RequestParam String address,
+                               @RequestParam String notes) {
+
+        TaskModel task = new TaskModel();
+        task.setName(name);
+        task.setAddress(address);
+
+        String dayString = (days != null) ? String.join(", ", days) : "";
+
+        task.setNotes("Days: " + dayString + " | Time: " + time + " | " + notes);
+
+        weeklyTasks.add(task);
+
+        return "redirect:/recurringtasks/";
+    }
+
+    @PostMapping("/addMonthly")
+    public String addMonthlyTask(@RequestParam String name,
+                                @RequestParam int dayOfMonth,
+                                @RequestParam String time,
+                                @RequestParam String address,
+                                @RequestParam String notes) {
+
+        TaskModel task = new TaskModel();
+        task.setName(name);
+        task.setAddress(address);
+
+        task.setNotes("Day: " + dayOfMonth + " | Time: " + time + " | " + notes);
+
+        monthlyTasks.add(task);
+
+        return "redirect:/recurringtasks/";
+    }
+}

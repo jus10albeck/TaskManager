@@ -1,0 +1,31 @@
+package com.gcu.controller;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import com.gcu.model.TaskModel;
+
+@Controller
+@RequestMapping("/tasklist")
+public class TaskListController 
+{
+	private static List<TaskModel> tasks = new ArrayList<>();
+	
+	@GetMapping("/")
+	public String showTaskList() 
+	{
+		return "taskList";
+	}
+	
+	@PostMapping("/add")
+	public String addTask(TaskModel task)
+	{
+		tasks.add(task);
+		return "redirect:/tasklist/";
+	}
+}
